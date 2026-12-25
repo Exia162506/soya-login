@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}เข้าสู่ระบบแอดมิน{% endblock %}
+{% block main %}
+<section class="panel narrow">
+  <p class="eyebrow">OPERATIONS / SIGN IN</p>
+  <h1>เข้าสู่ระบบแอดมิน</h1>
+  {% if message %}<p class="notice error">{{ message }}</p>{% endif %}
+  {% if refused %}
+  <p class="notice error">บัญชี {{ refused.name }} ยังไม่มีสิทธิ์เข้าหลังบ้าน</p>
+  <p>บัญชีนี้ไม่มียศแอดมินในเซิร์ฟเวอร์ Discord ของเมือง ถ้าคุณเป็นทีมงาน ให้ขอยศจากผู้ดูแล แล้วเข้าสู่ระบบใหม่</p>
+  {% elif failed %}
+  <p class="notice error">ติดต่อ Discord ไม่สำเร็จ กรุณาลองใหม่ ถ้ายังไม่ได้ ให้ตรวจ Client Secret ในไฟล์ .env</p>
+  {% endif %}
+  {% if missing %}
+  <p class="notice error">ยังไม่ได้ตั้งค่า Discord</p>
+  <p>ใส่ค่า {% for key in missing %}<code>{{ key }}</code>{% if not loop.last %}, {% endif %}{% endfor %} ในไฟล์ <code>.env</code> แล้วเปิดเว็บใหม่ ขั้นตอนอยู่ใน README</p>
+  {% else %}
+  <p>เฉพาะทีมงานที่ได้รับสิทธิ์เท่านั้น</p>
+  <a class="btn primary" href="{{ url_for('auth.start') }}">เข้าสู่ระบบด้วย Discord</a>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}แอดมิน{% endblock %}
+{% block main %}
+<section class="panel narrow">
+  <p class="eyebrow">OPERATIONS</p>
+  <h1>เข้าสู่ระบบแล้ว</h1>
+  <p>สวัสดี {{ user.name }} หน้านี้เห็นได้เฉพาะคนที่มียศแอดมิน</p>
+  <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn">ออกจากระบบ</button></form>
+</section>
+{% endblock %}
